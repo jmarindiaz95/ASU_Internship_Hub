@@ -16,4 +16,5 @@ if __name__=='__main__':
         register_sources()
     start_scheduler()
     print(f'ASU Internship Hub: http://127.0.0.1:{PORT}',flush=True)
-    serve(app,host=os.environ.get('HOST','127.0.0.1'),port=PORT,threads=6)
+    serve(app,host=os.environ.get('HOST','127.0.0.1'),port=PORT,threads=6,
+        url_scheme=os.environ.get('URL_SCHEME','http'))

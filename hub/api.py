@@ -8,7 +8,7 @@ import psycopg
 from flask import Flask, jsonify, redirect, render_template_string, request, send_from_directory
 
 from .collectors import REFRESH_LOCK, refresh_all
-from .config import AUTO_REFRESH, CAMPUS, MAX_AGE, ROOT
+from .config import AUTO_REFRESH, CAMPUS, MAX_AGE, ROOT, trusted_hosts
 from .db import connect
 from .domain import safe_url
 
@@ -76,7 +76,7 @@ def number_arg(name,default,low,high,integer=False):
 
 def create_app():
     app=Flask(__name__,static_folder=str(ROOT/'static'),static_url_path='/static')
-    app.config.update(TRUSTED_HOSTS=['localhost','127.0.0.1'],MAX_CONTENT_LENGTH=1024)
+    app.config.update(TRUSTED_HOSTS=trusted_hosts(),MAX_CONTENT_LENGTH=1024)
 
     @app.after_request
     def headers(response):

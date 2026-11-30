@@ -15,3 +15,9 @@ MAX_AGE = int(os.environ.get("MAX_VERIFICATION_AGE_DAYS", "7"))
 CAMPUS = {"name": "ASU Memorial Union", "latitude": 33.4177504, "longitude": -111.9343818}
 CENSUS_GEOCODER_URL = os.environ.get('CENSUS_GEOCODER_URL','https://geocoding.geo.census.gov/geocoder/locations/onelineaddress')
 COMPANY_LOOKUP_URL = os.environ.get('COMPANY_LOOKUP_URL','https://overpass-api.de/api/interpreter')
+
+
+def trusted_hosts():
+    hosts=['localhost','127.0.0.1',os.environ.get('RENDER_EXTERNAL_HOSTNAME','')]
+    hosts.extend(os.environ.get('TRUSTED_HOSTS','').split(','))
+    return list(dict.fromkeys(host.strip() for host in hosts if host.strip()))

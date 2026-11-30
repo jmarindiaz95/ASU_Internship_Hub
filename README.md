@@ -16,6 +16,8 @@ Open [127.0.0.1:8080](http://127.0.0.1:8080/). This creates an independent PostG
 
 See [Windows quick start](docs/WINDOWS.md) or [Setup](docs/SETUP.md) for installation and updates. On a configured Mac, **Start Hub.command** starts or reopens the native app. Live Server opens the launch page.
 
+For a public presentation URL, see [Deploy on Render](docs/DEPLOY.md).
+
 ## Structure
 
 | Path | Purpose |

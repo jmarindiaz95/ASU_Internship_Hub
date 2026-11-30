@@ -9,4 +9,5 @@ def connect():
 
 def initialize():
     with connect() as conn:
+        conn.execute('CREATE EXTENSION IF NOT EXISTS postgis')
         conn.execute((ROOT / "db/schema.sql").read_text())
