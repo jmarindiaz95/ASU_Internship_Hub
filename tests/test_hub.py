@@ -371,6 +371,16 @@ def test_older_import_cannot_replace_current_source_data(database,sample):
     assert database.execute('SELECT title FROM internship_hub.opportunities WHERE id=%s',(sample['ids'][0],)).fetchone()['title'].startswith(sample['token'])
 
 
+def test_corrected_records_keep_filters_and_map_links(client,sample,database):
+    database.execute('UPDATE internship_hub.opportunities SET overrides=%s WHERE id=%s',
+        (Jsonb({'category_id':'technology','commitment':'full_time','title':sample['token']+' corrected'}),sample['ids'][0]))
+    data=client.get('/api/opportunities',query_string={
+        'q':sample['token'],'category':'technology','commitment':'full_time','view':'mapped'}).get_json()
+    assert [row['id'] for row in data['items']]==[sample['ids'][0]]
+    assert data['items'][0]['title']==sample['token']+' corrected'
+    assert data['features']['features'][0]['properties']['opportunity_id']==sample['ids'][0]
+
+
 def test_same_check_date_cannot_undo_a_missing_page_review(database,sample):
     original=database.execute('SELECT * FROM internship_hub.opportunities WHERE id=%s',(sample['ids'][0],)).fetchone()
     database.execute("UPDATE internship_hub.opportunities SET review_state='needs_review',review_note='Listing page missing' WHERE id=%s",(sample['ids'][0],))

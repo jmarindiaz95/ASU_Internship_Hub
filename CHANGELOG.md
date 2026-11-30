@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Sped up database filtering by applying JSON corrections only to records that contain them.
 - Added a Render deployment blueprint with automatic PostGIS setup and public HTTPS hostname support.
 - Fixed Career Disciplines checkbox clipping in the filter sidebar at wider browser sizes while preserving scrolling and the existing layout.
 - Improved filter sidebar by standardizing headings and refining checkbox spacing.

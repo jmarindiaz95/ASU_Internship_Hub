@@ -102,7 +102,9 @@ INSERT INTO internship_hub.schedule_rules VALUES
   '\m(no|not|without)\s+(\w+\s+){0,3}(around|flexible)',true)
  ON CONFLICT DO NOTHING;
 
--- A refresh updates collected fields; explicit reviewer overrides always take precedence.
+-- Read collected rows directly; apply JSON corrections only when present.
 CREATE OR REPLACE VIEW internship_hub.effective_opportunities AS
+ SELECT o.* FROM internship_hub.opportunities o WHERE o.overrides='{}'::jsonb
+ UNION ALL
  SELECT (jsonb_populate_record(NULL::internship_hub.opportunities, to_jsonb(o) || o.overrides)).*
- FROM internship_hub.opportunities o;
+ FROM internship_hub.opportunities o WHERE o.overrides<>'{}'::jsonb;
