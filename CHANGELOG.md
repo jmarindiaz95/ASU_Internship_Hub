@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version 2.0.2 — 2026-11-30
 
 - Sped up database filtering by applying JSON corrections only to records that contain them.
 - Added a Render deployment blueprint with automatic PostGIS setup and public HTTPS hostname support.
