@@ -1,12 +1,18 @@
 # Changelog
 
+[README](README.md) · [User guide](docs/USER_GUIDE.md)
+
 ## Version 2.0.2 — 2026-11-30
 
+- Updated the header, About text, footer, and filter labels ([PR #4](https://github.com/jmarindiaz95/ASU_Internship_Hub/pull/4)).
+- Added a first-time user guide, report links, and clearer setup, database persistence, testing, and deployment instructions.
 - Sped up database filtering by applying JSON corrections only to records that contain them.
 - Added a Render deployment blueprint with automatic PostGIS setup and public HTTPS hostname support.
 - Fixed Career Disciplines checkbox clipping in the filter sidebar at wider browser sizes while preserving scrolling and the existing layout.
 - Improved filter sidebar by standardizing headings and refining checkbox spacing.
 - Added automated transit data tests verifying that bus and light-rail GeoJSON files exist, contain features, and use valid line geometries.
+
+Known issues: the merged page has mismatched pay-period labels, an empty location-scope selector, and no schedule-flexibility checkboxes. See the [README](README.md#known-issues-in-202) before using those controls.
 
 ## Version 2.0.1 — 2026-11-18
 
