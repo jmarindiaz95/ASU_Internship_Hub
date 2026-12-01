@@ -61,9 +61,6 @@ The collection extension reads public JSON, RSS, and HTML, classifies listings w
 
 Local, Docker, and Render databases are separate and do not synchronize. GitHub stores code and schema, not collected PostgreSQL records. Keep private credentials in `.env`; `data/` and `reports/` are ignored local working folders. Native users run `python manage.py init-db` after schema or source-setting changes.
 
-## Known issues in 2.0.2
-
-The latest page update labels pay periods Weekly/Bi-weekly/Monthly, but the API still expects any/hourly/annual. Avoid the pay-period and minimum-pay controls until those labels are corrected. The location-scope selector is empty, and schedule-flexibility checkboxes are absent; the default Phoenix scope and schedule evidence in listing details remain available.
 
 ## Contribute and publish
 
