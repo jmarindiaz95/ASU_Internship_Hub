@@ -1,0 +1,31 @@
+databases:
+  - name: asu-internship-hub-db
+    plan: free
+    region: oregon
+    databaseName: internship_hub
+    user: hub
+    postgresMajorVersion: "17"
+    ipAllowList: []
+
+services:
+  - type: web
+    name: asu-internship-hub
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: asu-internship-hub-db
+          property: connectionString
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "10000"
+      - key: URL_SCHEME
+        value: https
+      - key: INITIALIZE_DATABASE
+        value: "1"
+      - key: AUTO_REFRESH
+        value: "1"
